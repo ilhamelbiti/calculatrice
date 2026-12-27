@@ -1,0 +1,11 @@
+pipeline {
+    agent any
+    tools { nodejs 'NodeJS' }
+    stages {
+        stage('Checkout') {
+            steps { git branch: 'main', url: 'https://github.com/ilhamelbiti/calculatrice.git' }
+        }
+        stage('Install') { steps { bat 'npm install' } }
+        stage('Build')   { steps { bat 'npm run build' } }
+    }
+}
