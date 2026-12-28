@@ -6,6 +6,7 @@ pipeline {
             steps { git branch: 'main', url: 'https://github.com/ilhamelbiti/calculatrice.git' }
         }
         stage('Install') { steps { bat 'npm install' } }
+        stage('Test')    { steps { bat 'npm test' } }
         stage('Build')   { steps { bat 'npm run build' } }
     }
 }
